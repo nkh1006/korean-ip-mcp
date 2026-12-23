@@ -6,7 +6,7 @@ import { type Right, rightOf } from "./numbers.js";
 interface Source { title: string; path: string; legacy?: boolean }
 export interface Doc { title: string; name: string; url: string }
 
-const PAT = "patUtiModInfoSearchSevice"; // KIPRIS 공식 경로의 철자가 Sevice 다
+const PAT = "patUtiModInfoSearchSevice"; // KIPRIS 공식 경로의 철자가 Sevice다
 const GRANTED: Source = { title: "등록공보", path: `${PAT}/getAnnFullTextInfoSearch`, legacy: true };
 const PUBLISHED: Source = { title: "공개공보", path: `${PAT}/getPubFullTextInfoSearch`, legacy: true };
 

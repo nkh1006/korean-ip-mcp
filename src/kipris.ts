@@ -4,7 +4,7 @@ import { buildUrl, getText, RateLimiter, UserError } from "./http.js";
 export type Json = Record<string, unknown>;
 export type KiprisCall = (path: string, params: Record<string, string>, legacy?: boolean) => Promise<Json>;
 
-// 번호의 앞자리 0 이 사라지지 않도록 모든 값을 문자열로 둔다.
+// 번호의 앞자리 0이 사라지지 않도록 모든 값을 문자열로 둔다.
 const parser = new XMLParser({ parseTagValue: false, ignoreAttributes: true });
 
 const isObject = (value: unknown): value is Json => typeof value === "object" && value !== null && !Array.isArray(value);
@@ -44,8 +44,8 @@ export function parseKipris(xml: string): Json {
 }
 
 /**
- * KIPRIS Plus 는 서비스마다 주소와 키 파라미터 이름이 다르다.
- * 새 주소는 openapi/rest + accessKey, 옛 주소는 kipo-api/kipi + ServiceKey 를 쓴다.
+ * KIPRIS Plus는 서비스마다 주소와 키 파라미터 이름이 다르다.
+ * 새 주소는 openapi/rest + accessKey, 옛 주소는 kipo-api/kipi + ServiceKey를 쓴다.
  */
 export function createKipris(key: string): KiprisCall {
   const limiter = new RateLimiter(10);

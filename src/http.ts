@@ -1,7 +1,7 @@
-/** 사용자에게 그대로 보여 줘도 되는 오류. 인증키가 든 URL 은 절대 담지 않는다. */
+/** 사용자에게 그대로 보여 줘도 되는 오류. 인증키가 든 URL은 절대 담지 않는다. */
 export class UserError extends Error {}
 
-/** 1초에 limit 회까지만 통과시킨다. */
+/** 1초에 limit회까지만 통과시킨다. */
 export class RateLimiter {
   private times: number[] = [];
   private queue: Promise<void> = Promise.resolve();

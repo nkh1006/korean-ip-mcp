@@ -16,7 +16,7 @@ export function readConfig(env: NodeJS.ProcessEnv): Config {
   };
 }
 
-/** MCP 클라이언트마다 실행 폴더가 다르므로 .env 는 항상 프로젝트 폴더에서 찾는다. */
+/** MCP 클라이언트마다 실행 폴더가 다르므로 .env는 항상 프로젝트 폴더에서 찾는다. */
 export function loadConfig(): Config {
   const envFile = fileURLToPath(new URL("../.env", import.meta.url));
   if (existsSync(envFile)) process.loadEnvFile(envFile);
